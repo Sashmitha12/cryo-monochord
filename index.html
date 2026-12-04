@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cryo Monochord — 20-Phase Cryogenic String Puzzle</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="vault-shell">
+    <header class="hud-bar">
+      <div class="brand-block">
+        <div class="brand-title">
+          <span class="cryo-gem" aria-hidden="true"></span>
+          <h1>CRYO MONOCHORD</h1>
+          <span class="badge-easy">20 PHASES</span>
+        </div>
+        <div class="level-meta">
+          <span id="sectorLabel" class="sector-tag">Sector I</span>
+          <span id="levelTitle" class="level-name">Phase 01 · Controlled Tutorial</span>
+        </div>
+      </div>
+
+      <div class="hud-status">
+        <div class="phase-dial" id="phaseDial" title="Barrier Cycle: Red → Amber → Cyan">
+          <span class="dial-label">PHASE</span>
+          <div class="phase-pills">
+            <span class="phase-pill red" data-phase="red">RED</span>
+            <span class="phase-pill amber" data-phase="amber">AMB</span>
+            <span class="phase-pill cyan" data-phase="cyan">CYN</span>
+          </div>
+          <span id="nextPhaseLabel" class="next-phase">NEXT: —</span>
+        </div>
+
+        <div class="moves-card" id="movesCard">
+          <span class="moves-label">MOVES LEFT</span>
+          <span id="movesValue" class="moves-value">8</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btnPhases" class="btn btn-accent" type="button" title="Select Phase (1–20)">
+          Phases <span id="phaseCountBadge">1/20</span>
+        </button>
+        <button id="btnPulse" class="btn" type="button" title="Advance Phase Cycle 1 Step (Space)">
+          Pulse
+        </button>
+        <button id="btnUndo" class="btn" type="button" title="Undo Last Move (Z)">
+          Undo
+        </button>
+        <button id="btnRestart" class="btn btn-warn" type="button" title="Instant Restart (R)">
+          Restart
+        </button>
+        <button id="btnMute" class="btn btn-icon" type="button" title="Toggle Sound (M)" aria-label="Toggle Sound">
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <div class="subtitle-strip">
+        <p id="levelSubtitle" class="level-subtitle"></p>
+        <div id="laneRatioSummary" class="ratio-summary"></div>
+      </div>
+
+      <div class="canvas-frame" id="canvasFrame">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Win / Lose Overlay -->
+        <div id="endOverlay" class="end-overlay hidden" role="dialog" aria-live="polite">
+          <div class="end-card" id="endCard">
+            <div id="endBadge" class="end-badge">VAULT UNLOCKED</div>
+            <h2 id="endTitle">Harmonic Ratio Locked</h2>
+            <p id="endDesc"></p>
+            <div class="end-stats" id="endStats"></div>
+            <div class="end-buttons">
+              <button id="btnOverlayUndo" class="btn" type="button">Undo (Z)</button>
+              <button id="btnOverlayRestart" class="btn btn-warn" type="button">Restart (R)</button>
+              <button id="btnOverlayNext" class="btn btn-primary" type="button">Next Phase →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 20-Phase Selector Drawer -->
+        <div id="phaseDrawer" class="phase-drawer hidden" role="dialog" aria-label="Select Phase">
+          <div class="drawer-panel">
+            <div class="drawer-header">
+              <div>
+                <h2>Cryogenic Vault Phases (1–20)</h2>
+                <p id="progressSummary" class="drawer-sub">0 / 20 Phases Completed</p>
+              </div>
+              <button id="btnCloseDrawer" class="btn" type="button">Close (Esc)</button>
+            </div>
+            <div id="phaseGrid" class="phase-grid"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer-bar">
+      <div class="hint-box">
+        <span class="hint-tag">TIP</span>
+        <span id="levelHint"></span>
+      </div>
+      <div class="controls-legend">
+        <span><kbd>↑</kbd><kbd>↓</kbd> / <kbd>1-3</kbd> Lane</span>
+        <span><kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd> Slide</span>
+        <span><kbd>Space</kbd> Pulse</span>
+        <span><kbd>Z</kbd> Undo</span>
+        <span><kbd>R</kbd> Restart</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="src/engine.js"></script>
+  <script src="src/levels.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/game.js"></script>
+</body>
+</html>
