@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cryo Monochord — 20-Phase Cryogenic String Puzzle</title>
+  <title>CRYO MONOCHORD — 20-Phase Cryogenic String Puzzle</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -12,7 +12,7 @@
       <div class="brand-block">
         <div class="brand-title">
           <span class="cryo-gem" aria-hidden="true"></span>
-          <h1>CRYO MONOCHORD</h1>
+          <h1 id="brandHomeLink" title="Return to Main Menu">CRYO MONOCHORD</h1>
           <span class="badge-easy">20 PHASES</span>
         </div>
         <div class="level-meta">
@@ -39,6 +39,7 @@
       </div>
 
       <div class="hud-actions">
+        <button id="btnMenu" class="btn" type="button" title="Main Menu (Esc)">Menu</button>
         <button id="btnPhases" class="btn btn-accent" type="button" title="Select Phase (1–20)">
           Phases <span id="phaseCountBadge">1/20</span>
         </button>
@@ -65,6 +66,70 @@
 
       <div class="canvas-frame" id="canvasFrame">
         <canvas id="gameCanvas"></canvas>
+
+        <!-- Home Page / Main Menu Dashboard -->
+        <div id="homeOverlay" class="menu-overlay" role="dialog" aria-label="Main Menu">
+          <div class="menu-panel">
+            <div class="menu-tag">CRYOGENIC STORAGE VAULTS · 20 PHASES</div>
+            <h2 class="hero-title">CRYO MONOCHORD</h2>
+            <p class="hero-sub">
+              Divide vibrating cryo strings into exact harmonic ratios across split lanes while navigating
+              Red, Amber, and Cyan barriers and steering clear of brittle frost fractures.
+            </p>
+            <div id="homeProgress" class="home-progress">0 / 20 Phases Cleared</div>
+            <div class="menu-stack">
+              <button id="btnHomePlay" class="menu-btn menu-btn-primary" type="button">Play</button>
+              <button id="btnHomePhases" class="menu-btn" type="button">Select Phase (1–20)</button>
+              <button id="btnHomeHow" class="menu-btn" type="button">How to Play</button>
+              <button id="btnHomeSound" class="menu-btn" type="button">Sound: ON</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- How to Play Overlay -->
+        <div id="howOverlay" class="menu-overlay hidden" role="dialog" aria-label="How to Play">
+          <div class="menu-panel how-panel">
+            <h2 class="sub-title">How to Play</h2>
+            <p class="how-text">
+              Each lane holds a vibrating monochord string divided by a movable frost-valve bridge.
+              Slide the bridge to match the target ratio (e.g. notch <b>4</b> on a 12-unit string splits into <b>4:8 = 1:2</b>).
+            </p>
+            <div class="how-grid">
+              <div class="how-item">
+                <span class="how-badge cyan">BARRIER CYCLE</span>
+                <p>Barriers cycle <b>Red → Amber → Cyan</b> each move. A barrier blocks crossing only when its color matches the active phase. Press <b>Space (Pulse)</b> to advance 1 phase.</p>
+              </div>
+              <div class="how-item">
+                <span class="how-badge red">FROST FRACTURES</span>
+                <p>Static, phase-pulsing, and patrolling ice fractures shatter your bridge on contact. Watch <b>NEXT!</b> warnings and shard arrows before stepping.</p>
+              </div>
+            </div>
+            <p class="how-controls">
+              <b>Keyboard:</b> <kbd>↑</kbd><kbd>↓</kbd> or <kbd>1</kbd>–<kbd>3</kbd> switch lane ·
+              <kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd> slide · <kbd>Space</kbd> pulse ·
+              <kbd>Z</kbd> undo · <kbd>R</kbd> restart · <kbd>Esc</kbd> pause<br />
+              <b>Mouse:</b> Click left/right of a bridge or drag it along the string.
+            </p>
+            <div class="menu-stack">
+              <button id="btnHowBack" class="menu-btn menu-btn-primary" type="button">Back</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pause Overlay -->
+        <div id="pauseOverlay" class="menu-overlay hidden" role="dialog" aria-label="Paused">
+          <div class="menu-panel">
+            <h2 class="sub-title">Paused</h2>
+            <p id="pausePhaseLabel" class="hero-sub">Phase 01 · Controlled Tutorial</p>
+            <div class="menu-stack">
+              <button id="btnPauseResume" class="menu-btn menu-btn-primary" type="button">Resume</button>
+              <button id="btnPauseRestart" class="menu-btn" type="button">Restart Phase</button>
+              <button id="btnPausePhases" class="menu-btn" type="button">Select Phase (1–20)</button>
+              <button id="btnPauseSound" class="menu-btn" type="button">Sound: ON</button>
+              <button id="btnPauseMenu" class="menu-btn" type="button">Main Menu</button>
+            </div>
+          </div>
+        </div>
 
         <!-- Win / Lose Overlay -->
         <div id="endOverlay" class="end-overlay hidden" role="dialog" aria-live="polite">
@@ -108,6 +173,7 @@
         <span><kbd>Space</kbd> Pulse</span>
         <span><kbd>Z</kbd> Undo</span>
         <span><kbd>R</kbd> Restart</span>
+        <span><kbd>Esc</kbd> Pause</span>
       </div>
     </footer>
   </div>

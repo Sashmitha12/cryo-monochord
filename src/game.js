@@ -29,11 +29,31 @@
   const movesValue = document.getElementById('movesValue');
   const phaseCountBadge = document.getElementById('phaseCountBadge');
 
+  const btnMenu = document.getElementById('btnMenu');
+  const brandHomeLink = document.getElementById('brandHomeLink');
   const btnPhases = document.getElementById('btnPhases');
   const btnPulse = document.getElementById('btnPulse');
   const btnUndo = document.getElementById('btnUndo');
   const btnRestart = document.getElementById('btnRestart');
   const btnMute = document.getElementById('btnMute');
+
+  const homeOverlay = document.getElementById('homeOverlay');
+  const homeProgress = document.getElementById('homeProgress');
+  const btnHomePlay = document.getElementById('btnHomePlay');
+  const btnHomePhases = document.getElementById('btnHomePhases');
+  const btnHomeHow = document.getElementById('btnHomeHow');
+  const btnHomeSound = document.getElementById('btnHomeSound');
+
+  const howOverlay = document.getElementById('howOverlay');
+  const btnHowBack = document.getElementById('btnHowBack');
+
+  const pauseOverlay = document.getElementById('pauseOverlay');
+  const pausePhaseLabel = document.getElementById('pausePhaseLabel');
+  const btnPauseResume = document.getElementById('btnPauseResume');
+  const btnPauseRestart = document.getElementById('btnPauseRestart');
+  const btnPausePhases = document.getElementById('btnPausePhases');
+  const btnPauseSound = document.getElementById('btnPauseSound');
+  const btnPauseMenu = document.getElementById('btnPauseMenu');
 
   const endOverlay = document.getElementById('endOverlay');
   const endCard = document.getElementById('endCard');
@@ -51,6 +71,7 @@
   const btnCloseDrawer = document.getElementById('btnCloseDrawer');
 
   // State
+  let screenMode = 'menu'; // 'menu' | 'how' | 'play' | 'pause'
   let currentLevelIdx = 0;
   let gameState = null;
   let history = [];
@@ -107,7 +128,64 @@
     return Levels[currentLevelIdx];
   }
 
-  function loadLevel(idx) {
+  function syncSoundLabels() {
+    const muted = Audio.isMuted();
+    btnMute.textContent = muted ? '🔇' : '🔊';
+    btnHomeSound.textContent = 'Sound: ' + (muted ? 'OFF' : 'ON');
+    btnPauseSound.textContent = 'Sound: ' + (muted ? 'OFF' : 'ON');
+  }
+
+  function updateScreenOverlays() {
+    homeOverlay.classList.toggle('hidden', screenMode !== 'menu');
+    howOverlay.classList.toggle('hidden', screenMode !== 'how');
+    pauseOverlay.classList.toggle('hidden', screenMode !== 'pause');
+
+    const cleared = completedSet.size;
+    homeProgress.textContent = cleared + ' / ' + Levels.length + ' Phases Cleared';
+    let nextIdx = 0;
+    while (nextIdx < Levels.length - 1 && completedSet.has(Levels[nextIdx].id)) {
+      nextIdx++;
+    }
+    btnHomePlay.textContent = cleared > 0 && cleared < Levels.length
+      ? 'Continue (Phase ' + String(Levels[nextIdx].id).padStart(2, '0') + ')'
+      : 'Play';
+
+    if (currentLevel()) {
+      pausePhaseLabel.textContent = currentLevel().name;
+    }
+
+    const inPlay = screenMode === 'play';
+    btnPulse.disabled = !inPlay || !currentLevel().cycleEnabled || gameState.status !== 'playing';
+    btnUndo.disabled = !inPlay || history.length === 0;
+    btnRestart.disabled = !inPlay;
+    syncSoundLabels();
+  }
+
+  function showMainMenu() {
+    screenMode = 'menu';
+    endOverlay.classList.add('hidden');
+    phaseDrawer.classList.add('hidden');
+    updateScreenOverlays();
+  }
+
+  function showHowToPlay() {
+    screenMode = 'how';
+    updateScreenOverlays();
+  }
+
+  function pauseGame() {
+    if (screenMode !== 'play' || gameState.status !== 'playing') return;
+    screenMode = 'pause';
+    updateScreenOverlays();
+  }
+
+  function resumeGame() {
+    if (screenMode !== 'pause') return;
+    screenMode = 'play';
+    updateScreenOverlays();
+  }
+
+  function loadLevel(idx, stayInMenu) {
     currentLevelIdx = Math.max(0, Math.min(Levels.length - 1, idx));
     const lvl = currentLevel();
     gameState = Engine.createInitialState(lvl);
@@ -125,7 +203,11 @@
     toastTimer = 0;
     endOverlay.classList.add('hidden');
     phaseDrawer.classList.add('hidden');
+    if (!stayInMenu) {
+      screenMode = 'play';
+    }
     syncHud();
+    updateScreenOverlays();
   }
 
   function syncHud() {
@@ -148,7 +230,7 @@
     }
     if (lvl.cycleEnabled) {
       nextPhaseLabel.textContent = 'NEXT: ' + PHASE_COLORS[nextPhase].label;
-      btnPulse.disabled = gameState.status !== 'playing';
+      btnPulse.disabled = screenMode !== 'play' || gameState.status !== 'playing';
     } else {
       nextPhaseLabel.textContent = 'STATIC';
       btnPulse.disabled = true;
@@ -159,7 +241,8 @@
     movesCard.classList.toggle('low', movesLeft <= 3 && movesLeft > 1);
     movesCard.classList.toggle('critical', movesLeft <= 1);
 
-    btnUndo.disabled = history.length === 0;
+    btnUndo.disabled = screenMode !== 'play' || history.length === 0;
+    btnRestart.disabled = screenMode !== 'play';
 
     // Ratio chips
     laneRatioSummary.innerHTML = '';
@@ -765,6 +848,20 @@
 
     ctx.clearRect(0, 0, width, height);
     drawVaultBackdrop(dt);
+
+    if (screenMode === 'menu' || screenMode === 'how') {
+      const padX = Math.max(66, Math.min(115, width * 0.1));
+      const x0 = padX;
+      const x1 = width - padX;
+      const y = height * 0.5;
+      const tNorm = 0.5 + 0.25 * Math.sin(animTime * 0.7);
+      const bx = x0 + (x1 - x0) * tNorm;
+      drawVibratingSegment(x0, bx, y, 6 * tNorm, 0.5, false, animTime);
+      drawVibratingSegment(bx, x1, y, 6 * (1 - tNorm), 0.5, true, animTime);
+      requestAnimationFrame(render);
+      return;
+    }
+
     drawCouplings(lvl);
 
     // Draw each monochord lane
@@ -957,7 +1054,7 @@
   }
 
   canvas.addEventListener('pointerdown', function (ev) {
-    if (gameState.status !== 'playing' || !phaseDrawer.classList.contains('hidden')) return;
+    if (screenMode !== 'play' || gameState.status !== 'playing' || !phaseDrawer.classList.contains('hidden')) return;
     const pt = getCanvasCoords(ev);
     const laneIdx = findLaneAtY(pt.y);
     selectedLane = laneIdx;
@@ -981,7 +1078,7 @@
   });
 
   window.addEventListener('pointermove', function (ev) {
-    if (!dragState || !dragState.active || gameState.status !== 'playing') return;
+    if (screenMode !== 'play' || !dragState || !dragState.active || gameState.status !== 'playing') return;
     const pt = getCanvasCoords(ev);
     const g = getLaneGeometry(dragState.laneIndex);
     const diff = pt.x - dragState.startX;
@@ -997,14 +1094,32 @@
   });
 
   window.addEventListener('keydown', function (ev) {
+    const key = ev.key;
+
     if (!phaseDrawer.classList.contains('hidden')) {
-      if (ev.key === 'Escape') {
+      if (key === 'Escape') {
         phaseDrawer.classList.add('hidden');
       }
       return;
     }
 
-    const key = ev.key;
+    if (key === 'm' || key === 'M') {
+      ev.preventDefault();
+      Audio.toggleMute();
+      syncSoundLabels();
+      return;
+    }
+
+    if (key === 'Escape') {
+      ev.preventDefault();
+      if (screenMode === 'how') showMainMenu();
+      else if (screenMode === 'play') pauseGame();
+      else if (screenMode === 'pause') resumeGame();
+      return;
+    }
+
+    if (screenMode !== 'play') return;
+
     if (key === 'r' || key === 'R') {
       ev.preventDefault();
       restartLevel();
@@ -1013,12 +1128,6 @@
     if (key === 'z' || key === 'Z') {
       ev.preventDefault();
       undoMove();
-      return;
-    }
-    if (key === 'm' || key === 'M') {
-      ev.preventDefault();
-      const muted = Audio.toggleMute();
-      btnMute.textContent = muted ? '🔇' : '🔊';
       return;
     }
     if (key === 'Enter' && gameState.status === 'won' && currentLevelIdx < Levels.length - 1) {
@@ -1052,14 +1161,45 @@
   });
 
   // Button listeners
+  btnMenu.addEventListener('click', showMainMenu);
+  brandHomeLink.addEventListener('click', showMainMenu);
+
+  btnHomePlay.addEventListener('click', function () {
+    let nextIdx = 0;
+    while (nextIdx < Levels.length - 1 && completedSet.has(Levels[nextIdx].id)) {
+      nextIdx++;
+    }
+    loadLevel(nextIdx);
+  });
+  btnHomePhases.addEventListener('click', openPhaseDrawer);
+  btnHomeHow.addEventListener('click', showHowToPlay);
+  btnHomeSound.addEventListener('click', function () {
+    Audio.toggleMute();
+    syncSoundLabels();
+  });
+
+  btnHowBack.addEventListener('click', showMainMenu);
+
+  btnPauseResume.addEventListener('click', resumeGame);
+  btnPauseRestart.addEventListener('click', function () {
+    loadLevel(currentLevelIdx);
+    Audio.playPulse();
+  });
+  btnPausePhases.addEventListener('click', openPhaseDrawer);
+  btnPauseSound.addEventListener('click', function () {
+    Audio.toggleMute();
+    syncSoundLabels();
+  });
+  btnPauseMenu.addEventListener('click', showMainMenu);
+
   btnPhases.addEventListener('click', openPhaseDrawer);
   btnCloseDrawer.addEventListener('click', function () { phaseDrawer.classList.add('hidden'); });
   btnPulse.addEventListener('click', function () { performAction({ type: 'pulse' }); });
   btnUndo.addEventListener('click', undoMove);
   btnRestart.addEventListener('click', restartLevel);
   btnMute.addEventListener('click', function () {
-    const muted = Audio.toggleMute();
-    btnMute.textContent = muted ? '🔇' : '🔊';
+    Audio.toggleMute();
+    syncSoundLabels();
   });
 
   btnOverlayUndo.addEventListener('click', undoMove);
@@ -1070,8 +1210,9 @@
     }
   });
 
-  // Boot
+  // Boot into Main Menu Dashboard
   resizeCanvas();
-  loadLevel(0);
+  loadLevel(0, true);
+  showMainMenu();
   requestAnimationFrame(render);
 }());

@@ -78,6 +78,7 @@ html, body {
   font-weight: 800;
   letter-spacing: 0.09em;
   color: #f0f9ff;
+  cursor: pointer;
 }
 
 .badge-easy {
@@ -347,6 +348,7 @@ html, body {
 }
 
 /* OVERLAYS */
+.menu-overlay,
 .end-overlay,
 .phase-drawer {
   position: absolute;
@@ -354,10 +356,181 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(4, 10, 18, 0.76);
-  backdrop-filter: blur(7px);
+  background: rgba(3, 10, 25, 0.72);
+  backdrop-filter: blur(6px);
   z-index: 10;
   padding: 18px;
+}
+
+.phase-drawer {
+  z-index: 15;
+}
+
+.menu-panel {
+  width: min(620px, 94%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 26px 32px;
+  border-radius: 18px;
+  background: rgba(7, 20, 38, 0.84);
+  border: 1px solid rgba(56, 232, 255, 0.36);
+  box-shadow: 0 0 48px rgba(56, 232, 255, 0.14), 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.menu-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--cyan);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(56, 232, 255, 0.1);
+  border: 1px solid rgba(56, 232, 255, 0.35);
+}
+
+.hero-title {
+  font-size: clamp(2rem, 4.4vw, 3.2rem);
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: #e8fcff;
+  text-shadow: 0 0 18px rgba(56, 232, 255, 0.85), 0 0 42px rgba(26, 143, 255, 0.7);
+}
+
+.sub-title {
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #e8fcff;
+  text-shadow: 0 0 16px rgba(56, 232, 255, 0.7);
+}
+
+.hero-sub {
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: #9ed9ee;
+  max-width: 52ch;
+}
+
+.home-progress {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--emerald);
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: rgba(52, 245, 168, 0.1);
+  border: 1px solid rgba(52, 245, 168, 0.35);
+}
+
+.menu-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(280px, 100%);
+  margin-top: 4px;
+}
+
+.menu-btn {
+  appearance: none;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #e4f8ff;
+  background: rgba(10, 40, 70, 0.85);
+  border: 1px solid var(--cy, #38e8ff);
+  border-color: var(--cyan);
+  border-radius: 10px;
+  padding: 11px 22px;
+  cursor: pointer;
+  box-shadow: 0 0 14px rgba(56, 232, 255, 0.28);
+  transition: background 0.15s, box-shadow 0.15s, transform 0.12s;
+}
+
+.menu-btn:hover,
+.menu-btn:focus-visible {
+  background: rgba(26, 98, 138, 0.92);
+  box-shadow: 0 0 22px rgba(56, 232, 255, 0.65);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.menu-btn-primary {
+  background: linear-gradient(135deg, rgba(24, 155, 205, 0.92), rgba(24, 195, 155, 0.9));
+  color: #031522;
+  font-weight: 800;
+  border-color: #7df2ff;
+}
+
+.menu-btn-primary:hover,
+.menu-btn-primary:focus-visible {
+  background: linear-gradient(135deg, #42dcff, #42f2bb);
+}
+
+.how-panel {
+  width: min(700px, 95%);
+}
+
+.how-text {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #cfeefb;
+  max-width: 60ch;
+}
+
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+}
+
+.how-item {
+  background: rgba(9, 24, 42, 0.85);
+  border: 1px solid rgba(140, 178, 204, 0.25);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.how-item p {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #b7d9ec;
+}
+
+.how-badge {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.how-badge.cyan {
+  color: var(--cyan);
+  background: rgba(56, 232, 255, 0.14);
+  border: 1px solid rgba(56, 232, 255, 0.4);
+}
+
+.how-badge.red {
+  color: #ff8fa3;
+  background: rgba(255, 77, 109, 0.14);
+  border: 1px solid rgba(255, 77, 109, 0.4);
+}
+
+.how-controls {
+  font-size: 0.83rem;
+  line-height: 1.6;
+  color: #9bcbe0;
 }
 
 .hidden {
