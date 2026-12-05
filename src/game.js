@@ -402,9 +402,11 @@
       endDesc.textContent = isFinal
         ? 'Every cryogenic storage vault string is aligned in exact harmonic resonance.'
         : 'All vibrating monochord arrays stabilized into exact target ratios.';
+      const earnedStars = Engine.getStarRating(lvl, gameState.stepCount);
+      const starIcons = '\u2605'.repeat(earnedStars) + '\u2606'.repeat(3 - earnedStars);
       endStats.textContent =
-        'Moves Used: ' + gameState.stepCount + ' / ' + lvl.maxMoves +
-        ' · Completed: ' + completedSet.size + ' / ' + Levels.length;
+        starIcons + ' · Moves: ' + gameState.stepCount + ' (Par ' + (lvl.parMoves || lvl.maxMoves) + ')' +
+        ' · Cleared: ' + completedSet.size + ' / ' + Levels.length;
       btnOverlayUndo.classList.add('hidden');
       btnOverlayNext.classList.toggle('hidden', isFinal);
     } else {
@@ -452,14 +454,16 @@
       const ratios = lvl.lanes.map(function (ln) {
         return Engine.formatRatio(ln.target);
       }).join(' · ');
+      const rec = phaseRecords[lvl.id];
+      const starsStr = rec ? ('\u2605'.repeat(rec.stars) + '\u2606'.repeat(3 - rec.stars)) : '';
 
       tile.innerHTML =
         '<div class="tile-top">' +
           '<span>PHASE ' + String(lvl.id).padStart(2, '0') + '</span>' +
-          '<span class="tile-check">' + (done ? '✓ CLEARED' : (isCur ? 'ACTIVE' : '')) + '</span>' +
+          '<span class="tile-check">' + (done ? '✓ ' + starsStr : (isCur ? 'ACTIVE' : '')) + '</span>' +
         '</div>' +
         '<div class="tile-name">' + lvl.name.replace(/^Phase \d+\s*·\s*/, '') + '</div>' +
-        '<div class="tile-meta">' + lvl.lanes.length + ' Lane' + (lvl.lanes.length > 1 ? 's' : '') + ' · ' + ratios + '</div>';
+        '<div class="tile-meta">' + lvl.lanes.length + 'L · ' + ratios + (rec ? ' · Best ' + rec.bestMoves : ' · Par ' + (lvl.parMoves || lvl.maxMoves)) + '</div>';
 
       tile.addEventListener('click', function () {
         loadLevel(i);
