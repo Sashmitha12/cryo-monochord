@@ -229,6 +229,7 @@ html, body {
 .hud-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
@@ -345,6 +346,7 @@ html, body {
   height: 100%;
   display: block;
   cursor: pointer;
+  touch-action: none;
 }
 
 /* OVERLAYS */
@@ -749,6 +751,12 @@ kbd {
   .vault-shell {
     padding: 8px;
     gap: 8px;
+  }
+  .hud-bar {
+    padding: 8px 10px;
+  }
+  .phase-grid {
+    grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
   }
   .controls-legend {
     display: none;
