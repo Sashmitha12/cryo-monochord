@@ -1172,7 +1172,12 @@
       undoMove();
       return;
     }
-    if (key === 'Enter' && gameState.status === 'won' && currentLevelIdx < Levels.length - 1) {
+    if (key === 'h' || key === 'H') {
+      ev.preventDefault();
+      showToast('TIP: ' + currentLevel().hint);
+      return;
+    }
+    if ((key === 'Enter' || key === 'n' || key === 'N') && gameState.status === 'won' && currentLevelIdx < Levels.length - 1) {
       ev.preventDefault();
       loadLevel(currentLevelIdx + 1);
       return;
