@@ -1,0 +1,16 @@
+{
+  "name": "cryo-monochord",
+  "version": "1.1.0",
+  "description": "20-phase 2D HTML5 Canvas cryogenic harmonic string puzzle game.",
+  "main": "index.html",
+  "homepage": "https://sashmitha12.github.io/cryo-monochord/",
+  "scripts": {
+    "test": "node tests/verify-engine.js && node tests/verify-levels.js && node tests/verify-assets.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sashmitha12/cryo-monochord.git"
+  },
+  "author": "Sashmitha12 <sashmitha7011@gmail.com>",
+  "license": "MIT"
+}
