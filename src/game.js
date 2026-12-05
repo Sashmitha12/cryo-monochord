@@ -226,6 +226,13 @@
     phaseDrawer.classList.add('hidden');
     if (!stayInMenu) {
       screenMode = 'play';
+      try {
+        const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.set('phase', String(lvl.id));
+        window.history.replaceState(null, '', nextUrl.toString());
+      } catch (e) {
+        // Ignore history errors on restricted origins
+      }
     }
     syncHud();
     updateScreenOverlays();
@@ -1242,9 +1249,15 @@
     }
   });
 
-  // Boot into Main Menu Dashboard
+  // Boot into Main Menu Dashboard or deep-linked ?phase=N
   resizeCanvas();
-  loadLevel(0, true);
-  showMainMenu();
+  const initialParams = new URLSearchParams(window.location.search);
+  const requestedPhase = parseInt(initialParams.get('phase'), 10);
+  if (requestedPhase >= 1 && requestedPhase <= Levels.length) {
+    loadLevel(requestedPhase - 1, false);
+  } else {
+    loadLevel(0, true);
+    showMainMenu();
+  }
   requestAnimationFrame(render);
 }());
