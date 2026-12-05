@@ -282,8 +282,10 @@
       const ok = Engine.ratiosEqual(cur, lane.target);
       const chip = document.createElement('span');
       chip.className = 'ratio-chip' + (ok ? ' matched' : '');
+      const interval = Engine.getHarmonicIntervalName(cur);
+      chip.title = 'Current interval: ' + interval + ' (Target ' + Engine.formatRatio(lane.target) + ')';
       chip.textContent =
-        'L' + (i + 1) + ': ' + Engine.formatRatio(cur) + ' / ' + Engine.formatRatio(lane.target) + (ok ? ' ✓' : '');
+        'L' + (i + 1) + ': ' + Engine.formatRatio(cur) + ' (' + interval + ') / ' + Engine.formatRatio(lane.target) + (ok ? ' ✓' : '');
       laneRatioSummary.appendChild(chip);
     }
   }
