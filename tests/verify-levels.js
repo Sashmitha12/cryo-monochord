@@ -87,6 +87,9 @@ for (let i = 0; i < LEVELS.length; i++) {
       }
     }
     assert.ok(hasTarget, `Level ${lvl.id} lane ${l} has impossible target ${lane.target.join(':')}`);
+    for (const b of lane.barriers || []) {
+      assert.ok(b.after >= 1 && b.after < lane.length - 1, `Level ${lvl.id} lane ${l} barrier out of range: ${b.after}`);
+    }
   }
 
   const sol = solveLevel(lvl);
@@ -94,6 +97,8 @@ for (let i = 0; i < LEVELS.length; i++) {
     console.error(`FAIL Phase ${lvl.id} (${lvl.name}): UNSOLVABLE within maxMoves=${lvl.maxMoves}`);
     allPass = false;
   } else {
+    assert.strictEqual(lvl.parMoves, sol.par, `Level ${lvl.id} parMoves (${lvl.parMoves}) != BFS par (${sol.par})`);
+    assert.ok(lvl.parMoves <= lvl.maxMoves, `Level ${lvl.id} parMoves exceeds maxMoves`);
     console.log(
       `PASS Phase ${String(lvl.id).padStart(2, '0')} | par=${String(sol.par).padStart(2, ' ')} / max=${String(lvl.maxMoves).padStart(2, ' ')} | ${sol.path.join(' ')}`
     );
