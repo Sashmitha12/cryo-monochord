@@ -3,6 +3,7 @@
 
   let ctx = null;
   let muted = false;
+  let masterVolume = 1.0;
 
   function ensureContext() {
     if (muted) return null;
@@ -26,7 +27,7 @@
     osc.type = type || 'sine';
     osc.frequency.setValueAtTime(freq, now);
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(gainPeak || 0.08, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime((gainPeak || 0.08) * masterVolume, now + 0.015);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
     osc.connect(gain);
     gain.connect(c.destination);
@@ -65,6 +66,11 @@
     playTone(92, 0.42, 'triangle', 0.09, 0.08);
   }
 
+  function playLaneLocked() {
+    playTone(587.33, 0.18, 'sine', 0.055, 0);
+    playTone(880, 0.24, 'triangle', 0.05, 0.045);
+  }
+
   function playWin() {
     const notes = [440, 554.37, 659.25, 880];
     for (let i = 0; i < notes.length; i++) {
@@ -76,10 +82,13 @@
     isMuted: function () { return muted; },
     setMuted: function (v) { muted = Boolean(v); },
     toggleMute: function () { muted = !muted; return muted; },
+    getVolume: function () { return masterVolume; },
+    setVolume: function (v) { masterVolume = Math.max(0.1, Math.min(1.5, Number(v) || 1)); },
     playMonochordPluck: playMonochordPluck,
     playPulse: playPulse,
     playBlocked: playBlocked,
     playShatter: playShatter,
+    playLaneLocked: playLaneLocked,
     playWin: playWin
   };
 }(window));

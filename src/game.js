@@ -359,6 +359,7 @@
           const g = getLaneGeometry(li);
           const bx = g.x0 + gameState.positions[li] * g.stepX;
           spawnParticles(bx, g.y, '#34f5a8', 16, 0.85);
+          Audio.playLaneLocked();
         }
       }
     }
