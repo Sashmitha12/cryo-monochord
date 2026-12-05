@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <radialGradient id="cryoBg" cx="50%" cy="45%" r="58%">
+      <stop offset="0%" stop-color="#0d233b" />
+      <stop offset="100%" stop-color="#06101b" />
+    </radialGradient>
+    <linearGradient id="cryoDiamond" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#aef6ff" />
+      <stop offset="100%" stop-color="#12b8ff" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#cryoBg)" />
+  <rect x="3" y="3" width="122" height="122" rx="25" stroke="#38e8ff" stroke-opacity="0.34" stroke-width="2" />
+  <line x1="18" y1="64" x2="110" y2="64" stroke="#38e8ff" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round" />
+  <path d="M18 64 Q40 42 64 64 T110 64" stroke="#34f5a8" stroke-width="2.5" fill="none" stroke-opacity="0.8" />
+  <polygon points="64,34 86,64 64,94 42,64" fill="url(#cryoDiamond)" stroke="#e7f5ff" stroke-width="2.5" />
+</svg>
