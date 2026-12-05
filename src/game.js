@@ -6,6 +6,7 @@
   const Audio = window.CryoAudio;
 
   const STORAGE_KEY = 'cryo_monochord_completed_v1';
+  const RECORDS_KEY = 'cryo_monochord_records_v1';
 
   const PHASE_COLORS = {
     red: { stroke: '#ff4d6d', fill: 'rgba(255, 77, 109, 0.25)', glow: 'rgba(255, 77, 109, 0.85)', label: 'RED' },
@@ -77,6 +78,7 @@
   let history = [];
   let selectedLane = 0;
   let completedSet = loadCompleted();
+  let phaseRecords = loadRecords();
 
   // Visual / animation state
   let width = 960;
@@ -119,6 +121,25 @@
   function saveCompleted() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(completedSet)));
+    } catch (e) {
+      // ignore storage errors
+    }
+  }
+
+  function loadRecords() {
+    try {
+      const raw = localStorage.getItem(RECORDS_KEY);
+      if (!raw) return {};
+      const obj = JSON.parse(raw);
+      return obj && typeof obj === 'object' ? obj : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveRecords() {
+    try {
+      localStorage.setItem(RECORDS_KEY, JSON.stringify(phaseRecords));
     } catch (e) {
       // ignore storage errors
     }
@@ -348,6 +369,13 @@
     } else if (gameState.status === 'won') {
       completedSet.add(lvl.id);
       saveCompleted();
+      const stars = Engine.getStarRating(lvl, gameState.stepCount);
+      const prevRec = phaseRecords[lvl.id];
+      phaseRecords[lvl.id] = {
+        bestMoves: prevRec ? Math.min(prevRec.bestMoves, gameState.stepCount) : gameState.stepCount,
+        stars: prevRec ? Math.max(prevRec.stars, stars) : stars
+      };
+      saveRecords();
       for (let i = 0; i < lvl.lanes.length; i++) {
         const g = getLaneGeometry(i);
         const bx = g.x0 + gameState.positions[i] * g.stepX;
