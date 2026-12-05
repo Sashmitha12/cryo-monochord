@@ -35,6 +35,35 @@
     return r[0] + ':' + r[1];
   }
 
+  const INTERVAL_NAMES = {
+    '1:1': 'Unison',
+    '1:2': 'Octave',
+    '2:1': 'Octave',
+    '2:3': 'Perfect Fifth',
+    '3:2': 'Perfect Fifth',
+    '3:4': 'Perfect Fourth',
+    '4:3': 'Perfect Fourth',
+    '1:3': 'Twelfth',
+    '3:1': 'Twelfth',
+    '1:4': 'Double Octave',
+    '4:1': 'Double Octave',
+    '4:5': 'Major Third',
+    '5:4': 'Major Third',
+    '5:6': 'Minor Third',
+    '6:5': 'Minor Third'
+  };
+
+  function getHarmonicIntervalName(r) {
+    return INTERVAL_NAMES[formatRatio(r)] || 'Harmonic';
+  }
+
+  function getStarRating(level, movesUsed) {
+    const par = level.parMoves || Math.max(1, Math.ceil((level.maxMoves || 10) * 0.65));
+    if (movesUsed <= par) return 3;
+    if (movesUsed <= par + 2 && movesUsed < (level.maxMoves || Infinity)) return 2;
+    return 1;
+  }
+
   function createInitialState(level) {
     return {
       positions: level.lanes.map(function (lane) { return lane.start; }),
@@ -284,6 +313,8 @@
     getRatio: getRatio,
     ratiosEqual: ratiosEqual,
     formatRatio: formatRatio,
+    getHarmonicIntervalName: getHarmonicIntervalName,
+    getStarRating: getStarRating,
     createInitialState: createInitialState,
     getPhaseAt: getPhaseAt,
     getPatrolNotch: getPatrolNotch,
