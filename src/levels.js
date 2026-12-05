@@ -697,6 +697,12 @@
     }
   ];
 
+  // Optimal BFS-verified par move counts for Phases 01-20
+  const PAR_MOVES = [2, 5, 5, 8, 7, 8, 9, 7, 7, 10, 8, 5, 9, 5, 13, 10, 8, 13, 8, 16];
+  for (let i = 0; i < LEVELS.length; i++) {
+    LEVELS[i].parMoves = PAR_MOVES[i];
+  }
+
   return {
     LEVELS: LEVELS
   };
