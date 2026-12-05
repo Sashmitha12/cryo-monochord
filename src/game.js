@@ -68,6 +68,7 @@
 
   const phaseDrawer = document.getElementById('phaseDrawer');
   const phaseGrid = document.getElementById('phaseGrid');
+  const sectorFilterBar = document.getElementById('sectorFilterBar');
   const progressSummary = document.getElementById('progressSummary');
   const btnResetProgress = document.getElementById('btnResetProgress');
   const btnCloseDrawer = document.getElementById('btnCloseDrawer');
@@ -78,6 +79,7 @@
   let gameState = null;
   let history = [];
   let selectedLane = 0;
+  let activeSectorFilter = 'all';
   let completedSet = loadCompleted();
   let phaseRecords = loadRecords();
 
@@ -455,6 +457,10 @@
 
     for (let i = 0; i < Levels.length; i++) {
       const lvl = Levels[i];
+      const sectorNum = Math.floor(i / 5) + 1;
+      if (activeSectorFilter !== 'all' && String(sectorNum) !== String(activeSectorFilter)) {
+        continue;
+      }
       const done = completedSet.has(lvl.id);
       const isCur = i === currentLevelIdx;
 
@@ -1250,6 +1256,18 @@
   btnPauseMenu.addEventListener('click', showMainMenu);
 
   btnPhases.addEventListener('click', openPhaseDrawer);
+  if (sectorFilterBar) {
+    sectorFilterBar.addEventListener('click', function (ev) {
+      const btn = ev.target.closest('.sector-pill');
+      if (!btn) return;
+      activeSectorFilter = btn.dataset.sector || 'all';
+      const pills = sectorFilterBar.querySelectorAll('.sector-pill');
+      for (let i = 0; i < pills.length; i++) {
+        pills[i].classList.toggle('active', pills[i] === btn);
+      }
+      openPhaseDrawer();
+    });
+  }
   btnResetProgress.addEventListener('click', function () {
     if (completedSet.size === 0 && Object.keys(phaseRecords).length === 0) return;
     if (!window.confirm('Clear all saved Cryo Monochord phase completions and star records?')) return;
