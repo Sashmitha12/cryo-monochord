@@ -69,6 +69,7 @@
   const phaseDrawer = document.getElementById('phaseDrawer');
   const phaseGrid = document.getElementById('phaseGrid');
   const progressSummary = document.getElementById('progressSummary');
+  const btnResetProgress = document.getElementById('btnResetProgress');
   const btnCloseDrawer = document.getElementById('btnCloseDrawer');
 
   // State
@@ -1232,6 +1233,16 @@
   btnPauseMenu.addEventListener('click', showMainMenu);
 
   btnPhases.addEventListener('click', openPhaseDrawer);
+  btnResetProgress.addEventListener('click', function () {
+    if (completedSet.size === 0 && Object.keys(phaseRecords).length === 0) return;
+    if (!window.confirm('Clear all saved Cryo Monochord phase completions and star records?')) return;
+    completedSet.clear();
+    phaseRecords = {};
+    saveCompleted();
+    saveRecords();
+    openPhaseDrawer();
+    updateScreenOverlays();
+  });
   btnCloseDrawer.addEventListener('click', function () { phaseDrawer.classList.add('hidden'); });
   btnPulse.addEventListener('click', function () { performAction({ type: 'pulse' }); });
   btnUndo.addEventListener('click', undoMove);
