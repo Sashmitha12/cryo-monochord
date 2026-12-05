@@ -1107,12 +1107,17 @@
     const bridgeX = g.x0 + gameState.positions[laneIdx] * g.stepX;
     const dx = pt.x - bridgeX;
 
-    // Check left/right step buttons or notch click
+    if (canvas.setPointerCapture) {
+      try { canvas.setPointerCapture(ev.pointerId); } catch (e) { /* ignore */ }
+    }
+
+    // Drag bridge directly or swipe smoothly along the selected lane
     if (Math.abs(dx) <= 18 && Math.abs(pt.y - g.y) <= 26) {
       dragState = { laneIndex: laneIdx, active: true, startX: pt.x };
       return;
     }
 
+    dragState = { laneIndex: laneIdx, active: true, startX: pt.x };
     if (dx < -14) {
       performAction({ type: 'move', lane: laneIdx, dir: -1 });
     } else if (dx > 14) {
@@ -1133,6 +1138,10 @@
   });
 
   window.addEventListener('pointerup', function () {
+    dragState = null;
+  });
+
+  window.addEventListener('pointercancel', function () {
     dragState = null;
   });
 
